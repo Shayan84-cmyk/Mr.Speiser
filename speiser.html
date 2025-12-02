@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Speiser</title>
+  
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img id="teacherPhoto" src="PHOTO_URL_HERE" alt="Mr. Speiser" onclick="uploadPhoto()">
+      <input type="file" accept="image/*" id="photoInput" onchange="previewPhoto(event)">
+      <div>
+        <h1>Gregory Speiser <span class="tag">Teacher</span></h1>
+
+        <div id="edit">
+          <p>A kind and experienced teacher who loves math, physics, and helping students learn programming.</p>
+        </div>
+        <p>Email: <strong><span class="a">gregory.speiser@lrsd.net</span></a></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>About</h2>
+      <div class="details-box">
+        <strong>Quick details</strong><br><br>
+        <strong>Room:</strong> 209<br>
+        <strong>Years teaching:</strong> 25+<br><br>
+        <strong>Contact</strong><br>Email:<span class="a">gregory.speiser@lrsd.net</span><br>
+      </div>
+
+      <p id="mainText" style="font-size:18px;">
+        Mr. Speiser is an experienced and very kind teacher who teaches math and physics for 25 years.
+        He explains ideas clearly and always makes sure students understand difficult topics in a simple way.
+        He also helps with programming and encourages students to think deeply and solve problems step by step.
+      </p>
+
+      <h3>What he teaches</h3>
+      <ul>
+        <li>Advanced and basic math</li>
+        <li>Physics and scientific thinking</li>
+        <li>Programming fundamentals</li>
+      </ul>
+
+      <h3>Fun Fact</h3>
+      <button class="btn" onclick="showFact()">Show Random Fact</button>
+      <div id="factBox" class="fact-box"></div>
+
+
+      <div class="tool-box">
+        <h3>Adjust Text Size</h3>
+        <input id="textRange" type="range" min="14" max="28" value="18" oninput="changeTextSize(this.value)">
+      </div>
+
+
+
+      <h3>Office hours</h3>
+      <p>Mon to Fri — 8:30pm to 2:40pm (Room 209)</p>
+    </div>
+  </div>
+<style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #dce3f5, #eef3ff);
+      color: #252525;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .a{
+      color: #364aff;
+    }
+    .container { max-width: 900px; margin: auto; }
+    .header {
+      display: flex; align-items: center; gap: 25px;
+      background: white; padding: 25px; border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    }
+    .header img {
+      width: 140px; height: 140px; border-radius: 12px; object-fit: cover;
+      background: #ccc; border: 3px solid #eef1f6;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .header img:hover { transform: scale(1.05); }
+    #photoInput { display: none; }
+    .tag {
+      background: #d0e6ff; color: #0054a6; padding: 4px 10px;
+      border-radius: 8px; font-size: 12px; margin-left: 6px;
+    }
+    .section {
+      background: white; margin-top: 25px; padding: 25px; border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .details-box {
+      background: #f4f6fa; padding: 18px; border-radius: 12px; width: 230px;
+      float: right; margin-left: 20px; box-shadow: 0 6px 15px rgba(0,0,0,0.10);
+    }
+    .btn {
+      margin-top: 20px; padding: 12px 20px; background: #0054a6; color: white;
+      font-size: 16px; border: none; border-radius: 10px; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    }
+    .btn:hover { background: #003e7a; transform: scale(1.05); }
+    .fact-box {
+      margin-top: 20px; padding: 18px; background: #eaf1ff; border-left: 5px solid #0054a6;
+      border-radius: 10px; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
+    .tool-box {
+      margin-top: 25px; padding: 20px; background: #f4f8ff; border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+    }
+  </style>
+  <script>
+
+    document.addEventListener('keydown', function (e) {
+
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+
+      if (e.key === 'p' || e.key === 'P') {
+        const editDiv = document.getElementById('edit');
+
+        const current = editDiv ? editDiv.textContent.trim() : '';
+        const newText = prompt('Edit in short about:', current);
+        if (newText !== null && editDiv) {
+          // put text inside a <p> to keep same structure
+          editDiv.innerHTML = '<p>' + newText + '</p>';
+        }
+      }
+
+      if (e.key === 'e' || e.key === 'E') {
+        const mainText = document.getElementById('mainText');
+        const current = mainText ? mainText.textContent.trim() : '';
+        const newText = prompt('Edit in main:', current);
+        if (newText !== null && mainText) {
+          mainText.textContent = newText;
+        }
+      }
+    });
+
+
+    function uploadPhoto() {
+      document.getElementById('photoInput').click();
+    }
+    function previewPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('teacherPhoto');
+      img.src = URL.createObjectURL(file);
+    }
+
+
+    const facts = [
+      "He loves to solve physics problem.",
+      "He likes to inspire people to participate in contests.",
+      "He enjoys helping students learn programming.",
+      "He has been teaching for over 25 years.",
+      "He likes to explain programming question in easier way."
+    ];
+    function showFact() {
+      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+      const box = document.getElementById('factBox');
+      box.style.display = 'block';
+      box.innerHTML = randomFact;
+    }
+
+
+    function changeTextSize(size) {
+      const main = document.getElementById('mainText');
+      if (main) main.style.fontSize = size + 'px';
+      const h1 = document.querySelector('.header h1');
+      if (h1) h1.style.fontSize = (parseInt(size) + 6) + 'px';
+    }
+
+
+
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+      changeTextSize(document.getElementById('textRange') ? document.getElementById('textRange').value : 18);
+    });
+  </script>
+</body>
+</html>
