@@ -151,7 +151,7 @@ body {
   cursor: pointer;
 }
 
-/* ===== DARK MODE ===== */
+
 body.dark {
   background: #020617;
   color: #e5e7eb;
@@ -170,7 +170,7 @@ body.dark .a { color: #93c5fd; }
 </style>
 
 <script>
-/* ===== ADMIN SYSTEM ===== */
+
 const ADMIN_PIN = "2026";
 let isAdmin = false;
 
@@ -185,14 +185,14 @@ function requireAdmin() {
   return false;
 }
 
-/* ===== ELEMENTS ===== */
+
 const teacherPhoto = document.getElementById("teacherPhoto");
 const editDiv = document.getElementById("edit");
 const mainText = document.getElementById("mainText");
 const darkToggle = document.getElementById("darkToggle");
 const textRange = document.getElementById("textRange");
 
-/* ===== SAVE / LOAD ===== */
+
 function saveData() {
   localStorage.setItem("shortAbout", editDiv.innerHTML);
   localStorage.setItem("mainText", mainText.textContent);
@@ -220,7 +220,7 @@ function loadData() {
   }
 }
 
-/* ===== EDIT KEYS ===== */
+
 document.addEventListener("keydown", e => {
   if ((e.key === "p" || e.key === "P") && requireAdmin()) {
     const t = prompt("Edit short about:", editDiv.textContent.trim());
@@ -238,7 +238,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ===== PHOTO UPLOAD ===== */
+
 function uploadPhoto() {
   if (requireAdmin()) document.getElementById("photoInput").click();
 }
@@ -254,14 +254,14 @@ function previewPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* ===== DARK MODE ===== */
+
 darkToggle.addEventListener("click", () => {
   if (!requireAdmin()) return;
   document.body.classList.toggle("dark");
   saveData();
 });
 
-/* ===== FACTS ===== */
+
 const facts = [
   "He loves to solve physics problems.",
   "He has been teaching for over 25 years.",
@@ -275,14 +275,14 @@ function showFact() {
   box.textContent = facts[Math.floor(Math.random() * facts.length)];
 }
 
-/* ===== TEXT SIZE ===== */
+
 function changeTextSize(size) {
   mainText.style.fontSize = size + "px";
   saveData();
 }
 
-/* ===== LOAD ===== */
 loadData();
 </script>
 </body>
 </html>
+
